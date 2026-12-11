@@ -48,6 +48,16 @@ incompatible.
 Capability negotiation is fail-closed. A local adapter reports `false` for a guarantee it cannot
 enforce; configuration, documentation, or best-effort cleanup is not sufficient evidence.
 
+The concrete Floo adapter (`FlooSandboxProviderFactory`, explicit registration only) runs each
+sandbox in an isolated micro-VM through Floo's sandbox API, authenticated with a Floo API key
+(`FLOO_KEY`, or `FLOO_API_KEY` as the floo-sandbox SDK reads). It reports process, filesystem,
+and network isolation; CPU and memory limits; cancellation and process-tree kill; and remote
+execution. It reports disk limits, PID limits, snapshots, and image-digest pinning as
+unsupported, and rejects create or execute requests that require an unenforceable guarantee
+before dispatch. Floo network policy is allowlist-only (blocked, or allowed CIDRs and domains),
+and the largest sandbox size is 4 vCPUs and 4096 MiB of memory. These claims still require
+live acceptance evidence against a real Floo org before a deployment may treat them as proven.
+
 The concrete Docker adapter reports process, filesystem, and network isolation; CPU, memory, and
 PID limits; cancellation and process-tree kill; and image-digest pinning. It reports disk limits,
 snapshots, and remote execution as unsupported. These claims apply only to an explicitly registered
